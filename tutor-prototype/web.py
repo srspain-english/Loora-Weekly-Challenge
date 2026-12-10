@@ -1894,6 +1894,23 @@ function describeLength(seconds) {
   return s ? `${mins} ${s} seconds` : mins;
 }
 
+// Keep earlier reports readable, including the old praise-as-correction format.
+function recapPractice(r) {
+  const clean = (x) => typeof x === 'string' ? x.trim() : '';
+  const normalize = (x) => clean(x).replace(/\\s+/g, ' ');
+  const fixes = [];
+  let keep = clean(r.phrase_to_keep);
+  for (const c of Array.isArray(r.corrections) ? r.corrections : []) {
+    if (!c || !clean(c.said) || !clean(c.better)) continue;
+    if (/^correct as (said|written)\\b/i.test(clean(c.better)) || normalize(c.said) === normalize(c.better)) {
+      if (!keep) keep = clean(c.said);
+    } else {
+      fixes.push(c);
+    }
+  }
+  return { fixes, keep, say: fixes.length ? clean(fixes[0].better) : keep };
+}
+
 // Session notes, laid out like the Juno 2.0 design. Everything the model wrote
 // goes in as text, so nothing in a report can ever run as page code.
 function renderRecap(r, seconds) {
@@ -1907,19 +1924,34 @@ function renderRecap(r, seconds) {
     title.textContent = 'Your class recap';
   }
   el.append(title);
-  if (r.what_we_did) el.append(make('p', 'notes-summary', r.what_we_did));
+  const practice = recapPractice(r);
+  const correctionCard = (c) => {
+    const card = make('div', 'note-card');
+    card.append(make('p', 'said', c.said), make('p', 'better', c.better));
+    if (c.note) card.append(make('p', 'why', c.note));
+    return card;
+  };
 
-  const section = (label) => el.append(make('p', 'notes-label', label));
-
-  if (r.corrections.length) {
-    section(r.corrections.length === 1 ? 'Your correction' : `Your ${r.corrections.length} corrections`);
-    r.corrections.forEach((c) => {
-      const card = make('div', 'note-card');
-      card.append(make('p', 'said', c.said), make('p', 'better', c.better));
-      if (c.note) card.append(make('p', 'why', c.note));
-      el.append(card);
-    });
+  if (practice.fixes.length) {
+    el.append(make('p', 'notes-label', practice.fixes.length === 1 ? 'One thing to fix' : 'Two things to fix'));
+    practice.fixes.slice(0, 2).forEach((c) => el.append(correctionCard(c)));
   }
+  if (practice.keep) {
+    el.append(make('p', 'notes-label', 'Keep this phrase'), make('p', 'note-card', practice.keep));
+  }
+  if (practice.say) {
+    el.append(make('p', 'notes-label', 'Say it again'), make('p', 'note-card', practice.say));
+  }
+
+  const details = make('details', 'recap-details');
+  details.append(make('summary', 'notes-label', 'Full session notes'));
+  el.append(details);
+  if (r.what_we_did) details.append(make('p', 'notes-summary', r.what_we_did));
+  if (practice.fixes.length > 2) {
+    details.append(make('p', 'notes-label', 'More corrections'));
+    practice.fixes.slice(2).forEach((c) => details.append(correctionCard(c)));
+  }
+  const section = (label) => details.append(make('p', 'notes-label', label));
 
   const expressions = [
     ...r.word_traps.map((w) => [w.we_say, `Instead of “${w.you_said}”. ${w.problem}`]),
@@ -1933,7 +1965,7 @@ function renderRecap(r, seconds) {
       row.append(make('strong', '', term), make('span', '', why));
       list.append(row);
     });
-    el.append(list);
+    details.append(list);
   }
 
   if (r.pronunciation.length) {
@@ -1955,7 +1987,7 @@ function renderRecap(r, seconds) {
       const text = make('div');
       text.append(make('strong', '', `${p.word}  ${p.ipa || ''}`.trim()), make('span', '', p.watch_for));
       card.append(play, text);
-      el.append(card);
+      details.append(card);
     });
   }
 
@@ -1963,7 +1995,7 @@ function renderRecap(r, seconds) {
     section('What went well');
     const list = make('div', 'note-list');
     r.what_went_well.forEach((w) => list.append(make('div', '', w)));
-    el.append(list);
+    details.append(list);
   }
 
   $('next-task').textContent = r.next_recommendation || 'Keep talking: one more class this week.';
@@ -1981,12 +2013,12 @@ $('end-btn').onclick = async () => {
   $('chat-error').textContent = '';
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   cancelListening();
+  const seconds = Math.max(0, Math.floor(((pausedAt || Date.now()) - clockStart - clockPausedTotal) / 1000));
   // The report reads the whole conversation back, so it is the slowest thing
   // in the app - saying so beats a button that looks broken.
   setStatus('chat-status', 'Writing your report — this takes a few seconds…', 'waking');
   try {
     const data = await api('/api/end', { call_id: currentCallId });
-    const seconds = Math.max(0, Math.floor(((pausedAt || Date.now()) - clockStart - clockPausedTotal) / 1000));
     classInProgress = false;
     stopClass();
     renderRecap(data.report, seconds);

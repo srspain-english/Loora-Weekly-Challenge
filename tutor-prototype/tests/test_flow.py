@@ -199,7 +199,7 @@ class FreeTalkDepthTest(unittest.TestCase):
     def test_free_talk_develops_each_answer(self) -> None:
         context = tutor.dynamic_context("B1", "free", None, STUDENT)
         self.assertIn("KEEP IT A CONVERSATION, NOT A QUIZ", context)
-        self.assertIn("follow-up questions", context)
+        self.assertIn("one focused follow-up question", context)
 
     def test_the_structured_class_keeps_its_quick_fire_part(self) -> None:
         context = tutor.dynamic_context("B1", "structured", None, STUDENT)

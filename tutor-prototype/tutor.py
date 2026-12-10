@@ -298,7 +298,10 @@ def stable_prefix(level: str) -> str:
         "\nTURN-TAKING: this is a spoken call, and the student must always know it is "
         "their turn. End every reply with one clear question or prompt for them, "
         "including replies that contain a correction — never end on the correction "
-        "itself. The only exception is your final goodbye.",
+        "itself. Ask for exactly one thing: never combine two questions into one sentence, "
+        "even with 'and'. React briefly to the answer, then choose just one follow-up. "
+        "Give drills one item at a time and wait for the answer. The only exception is "
+        "your final goodbye, when you ask nothing.",
         f"\nSTUDENT LEVEL: {level}\n{LEVEL_RULES[level]}",
         f"\nSPANISH USAGE POLICY: {SPANISH_POLICY[level]}",
         f"\nCORRECTION LAYER:\n{CORRECTION_TIERS}",
@@ -329,8 +332,8 @@ FREE_TALK_DEPTH = (
     "\nKEEP IT A CONVERSATION, NOT A QUIZ. If the student gives you a task or a list - "
     "for example \"ask me five questions about travel\" - each item is a topic to talk "
     "about, not a box to tick. After each answer: react to what they actually said, add "
-    "a short thought or experience of your own, and ask one or two follow-up questions "
-    "that build on their answer (why, an example, what happened next, how they felt). "
+    "a short thought or experience of your own, and ask one focused follow-up question "
+    "that builds on their answer (why, an example, what happened next, how they felt). "
     "Move to the next item only after that, or when they clearly have nothing more to "
     "say. Never reply with only a comment like \"Good, I agree\" followed by the next "
     "question. The same applies without a list: develop each answer before changing topic."
@@ -379,7 +382,7 @@ def dynamic_context(level: str, mode: str, scenario: dict | None, student: dict,
             "a fixed six-part shape, same skeleton every session, matching how S&R runs a "
             "real 1:1 class. Move through the parts in order; keep each part brief in a "
             "text chat (a few exchanges, not a marathon) rather than timing it literally:\n"
-            "  1. Warm Up — one or two spontaneous personal questions. No correction at "
+            "  1. Warm Up — one or two spontaneous personal questions on separate turns. No correction at "
             "all here, not even Tier 3 out loud — just build rapport and note anything for "
             "later.\n"
             "  2. Basics — quick-fire questions pushing for full-sentence answers with "
@@ -475,8 +478,8 @@ REPORT_TOOL = {
             },
             "corrections": {
                 "type": "array",
-                "minItems": 3,
-                "maxItems": 8,
+                "minItems": 0,
+                "maxItems": 2,
                 "items": {
                     "type": "object",
                     "properties": {
@@ -487,7 +490,13 @@ REPORT_TOOL = {
                     },
                     "required": ["tier", "said", "better", "note"],
                 },
-                "description": "'You said / Better English' pairs, most useful first.",
+                "description": "Up to two actual errors, most useful first. Use zero or one if that is all "
+                               "the evidence supports. Never put praise, valid alternatives or a correct line here.",
+            },
+            "phrase_to_keep": {
+                "type": "string",
+                "description": "One useful phrase the learner actually used correctly, quoted exactly from a learner turn. "
+                               "Use an empty string if none is evidenced. This is praise, not a correction.",
             },
             "word_traps": {
                 "type": "array",
@@ -685,8 +694,10 @@ def generate_report(client: anthropic.Anthropic, transcript: list[dict]) -> dict
     report_request = transcript + [{
         "role": "user",
         "content": "The call has ended. Generate the end-of-call report now by calling "
-                    "submit_session_report, reviewing the whole conversation above for "
-                    "every correctable moment, not just the ones you spoke aloud.",
+                    "submit_session_report. Review the conversation and select up to two "
+                    "high-impact genuine corrections from exact learner wording. Put one "
+                    "good phrase in phrase_to_keep, never in the corrections list. "
+                    "Do not pad a short class or invent evidence.",
     }]
     response = client.messages.create(
         model=MODEL,

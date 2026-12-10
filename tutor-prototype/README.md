@@ -430,3 +430,19 @@ into this repo. If you want to seed a real student's memory file for a more
 realistic test, do that locally outside version control, or say the word and
 we can add a `.gitignore` entry for a `data/students/private/` folder so real
 student data never gets committed alongside the prototype code.
+
+### Focused questions and an actionable recap (review)
+
+Juno asks for one thing per turn, even when a pair of questions could fit in
+one sentence. Free talk, the structured sequence and in-call correction
+limits are preserved. The report asks for zero to two real corrections
+rather than requiring three. The first screen shows those, one successful
+phrase (if evidenced), and one line to say again. Full notes and older
+reports remain available. On a manual End, the displayed duration is
+captured before report generation. This does not change hosting, provider,
+microphone settings, the database schema, or provider report response time.
+
+Validate with `python3 -m unittest discover -s tests`. Before deploying,
+compare the live Render source branch and commit, then repeat the same
+short lesson in Safari on iPhone and Chrome. Pause mid-answer, confirm Juno
+waits until the speaker finishes, and check the new recap after End.
