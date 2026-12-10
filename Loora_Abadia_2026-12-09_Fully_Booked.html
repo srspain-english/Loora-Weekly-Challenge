@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loora Weekly Challenge | Abadía Retuerta | 9–13 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; background: #E8E2D4; }
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; color: #17130E; padding: 40px 20px; }
+  .wrap { max-width: 660px; margin: 0 auto; background: #FFFDF9; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(23,19,14,.45); border: 1px solid #EFE8D9; }
+
+  .header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 30px; border-bottom: 1px solid #EFE8D9; }
+  .brand { display: flex; align-items: baseline; gap: 8px; }
+  .brand-sr { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #17130E; }
+  .brand-sub { font-weight: 500; font-size: 20px; color: #8B8073; }
+  .toggle { display: inline-flex; padding: 3px; background: #F2ECDE; border-radius: 999px; gap: 2px; }
+  .toggle button { border: none; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .04em; padding: 6px 14px; border-radius: 999px; transition: all .15s ease; }
+  .btn-active { background: #17130E !important; color: #FFFDF9 !important; }
+  .btn-idle { background: transparent !important; color: #8B8073 !important; }
+
+  .hero { background: #17130E; color: #F6F1E7; padding: 44px 30px 40px; position: relative; overflow: hidden; }
+  .hero-deco { position: absolute; top: -20px; right: -10px; font-size: 140px; line-height: 1; color: rgba(255,74,28,.09); pointer-events: none; user-select: none; }
+  .hero-eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 600; color: #FF6A42; position: relative; }
+  .hero h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.05; letter-spacing: -.02em; margin: 14px 0 16px; max-width: 16ch; position: relative; }
+  .hero-body { font-size: 16px; line-height: 1.65; color: #CFC7B8; max-width: 52ch; position: relative; }
+  .hero-body strong { color: #F6F1E7; }
+
+  .reminders { padding: 24px 30px; border-bottom: 1px solid #EFE8D9; }
+  .section-label { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 700; color: #B0392A; margin-bottom: 14px; }
+  .tip { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.5; color: #3A332A; margin-bottom: 10px; }
+  .tip:last-child { margin-bottom: 0; }
+  .dot { color: #FF4A1C; font-size: 12px; line-height: 1.6; flex-shrink: 0; }
+
+  .level-beginner { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9; }
+  .level-intermediate { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #FFF3E0; color: #E65100; border: 1px solid #FFE0B2; }
+  .level-advanced { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #FCE4EC; color: #C62828; border: 1px solid #F8BBD0; }
+
+  .challenges { padding: 28px 30px 8px; }
+  .challenges-heading { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -.01em; color: #17130E; margin-bottom: 20px; }
+  .card { border: 1px solid #EDE5D5; border-radius: 18px; padding: 20px 20px 18px; background: #fff; margin-bottom: 16px; }
+  .card-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+  .card-num { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; border-radius: 9px; background: #17130E; color: #FFFDF9; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+  .card-emoji { font-size: 22px; line-height: 1.5; flex-shrink: 0; }
+  .card-right { display: flex; flex-direction: column; gap: 6px; padding-top: 3px; }
+  .card-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #17130E; }
+  .card-expression { font-size: 13px; color: #8B8073; font-style: italic; margin-bottom: 10px; }
+  .script-box { background: #FBF5EB; border: 1px solid #F1E7D6; border-left: 3px solid #FF4A1C; border-radius: 11px; padding: 13px 15px; margin-top: 12px; }
+  .script-label { text-transform: uppercase; letter-spacing: .12em; font-size: 10px; font-weight: 700; color: #C13D28; margin-bottom: 8px; }
+  .script-text { font-size: 14.5px; line-height: 1.6; color: #2E2820; font-style: italic; }
+
+  .closing-banner { margin: 22px 30px 28px; background: #FF4A1C; color: #FFF7F2; border-radius: 18px; padding: 24px 22px; text-align: center; }
+  .closing-icon { font-size: 28px; line-height: 1; margin-bottom: 10px; }
+  .closing-msg { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.4; max-width: 32ch; margin: 0 auto; }
+
+  .footer { padding: 18px 30px 24px; border-top: 1px solid #EFE8D9; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .footer-note { font-size: 13px; color: #8B8073; }
+  .footer-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13px; color: #17130E; }
+
+  @media (max-width: 500px) {
+    body { padding: 16px 10px; }
+    .hero h1 { font-size: 30px; }
+    .header, .reminders, .challenges, .footer { padding-left: 18px; padding-right: 18px; }
+    .closing-banner { margin-left: 18px; margin-right: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="brand"><span class="brand-sr">S&amp;R</span><span class="brand-sub">Spain</span></div>
+    <div class="toggle">
+      <button id="btn-en" class="btn-active" onclick="setLang('en')">EN</button>
+      <button id="btn-es" class="btn-idle" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-deco">💼</div>
+    <div class="hero-eyebrow" id="eyebrow">Loora · Weekly Challenge</div>
+    <h1 id="hero-title">Fully Booked? Let’s Find a Solution</h1>
+    <p class="hero-body" id="hero-body"><strong>Hi, team! 💼🍷</strong> From 9 to 13 December, practise welcoming guests, rearranging bookings and offering alternatives when plans change.</p>
+  </div>
+
+  <div class="reminders">
+    <div class="section-label" id="rem-label">Remember</div>
+    <div id="rem-list"></div>
+  </div>
+
+  <div class="challenges">
+    <div class="challenges-heading" id="ch-heading">This week's challenges</div>
+    <div id="ch-list"></div>
+  </div>
+
+  <div class="closing-banner">
+    <div class="closing-icon">💎</div>
+    <div class="closing-msg" id="closing">Nine expressions. One week. Use them until they feel like yours.</div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-note" id="footer-note">S&amp;R Spain · Loora Weekly Challenge</span>
+    <span class="footer-brand"><a href="https://srspain.es" style="color:inherit">srspain.es</a> · <a href="https://www.instagram.com/srspainlearning/" style="color:inherit">@srspainlearning</a></span>
+  </div>
+</div>
+
+<script>
+const SCRIPTS = [
+  "Act as a guest arriving for dinner. Tell me you have a reservation. Wait for me to welcome you and say ‘right this way’. Then ask where you can leave your coat. Speak slowly and correct me gently.",
+  "Act as a guest at reception while I’m helping someone else. Ask for help. Let me tell you that I’ll be right with you. Then let me return to you and ask how I can help. Give me one correction.",
+  "Act as a guest arriving before your room is ready. Ask what you can do with your bags. Wait for me to offer to keep them. Then ask when you can pick them up. Use simple English.",
+  "Act as a guest asking for a winery tour for two. The requested tour is full. Ask me if I can fit you in later. Then ask whether the later tour is available in English. Give me feedback on my offer.",
+  "Act as my colleague in events. The client needs to leave early. Ask me if we can bring the tasting forward. Ask me what I’ll confirm with the winery team. Have me repeat my final plan in one sentence.",
+  "Act as a restaurant guest who has waited twenty-five minutes for a table. Let me apologise, explain what I can do and offer something to make up for the delay. Then ask when the table will be ready. Suggest one improvement.",
+  "Act as an event organiser who asks for a second room on the day of the event. Challenge me once. Ask me what we can arrange at short notice and what I need to check. Give feedback on how clearly I set limits.",
+  "Act as a guest reporting a problem for the second time. Ask who will handle it and when you’ll hear back. Let me explain when I’ll escalate the issue and who will follow up. Point out one way I could sound more reassuring.",
+  "Act as a corporate client requesting a longer tasting without increasing the budget. Ask me for a proposal that meets you halfway. Push back once and ask me to summarise the agreed terms. Give me one correction and let me try the summary again."
+];
+
+const DATA = {
+  "en": {
+    "eyebrow": "Loora · Weekly Challenge · Abadía Retuerta",
+    "title": "Fully Booked? Let’s Find a Solution",
+    "body": "<strong>Hi, team! 💼🍷</strong> From 9 to 13 December, practise welcoming guests, rearranging bookings and offering alternatives when plans change.",
+    "remLabel": "Remember",
+    "reminders": [
+      "Read the “Tell Loora” prompt out loud.",
+      "Answer in full sentences and use the target expression.",
+      "Ask for one correction, then use it when you answer again."
+    ],
+    "chHeading": "This week’s challenges",
+    "sayLabel": "Tell Loora",
+    "expressionLabel": "Expression",
+    "closing": "Pick two expressions and try them on shift this week. 🍷",
+    "footerNote": "S&R Spain · Loora Weekly Challenge",
+    "challenges": [
+      {
+        "emoji": "👋",
+        "expression": "right this way",
+        "title": "Follow me to your table",
+        "meaning": "",
+        "example": "Right this way, please. Your table is ready.",
+        "level": "beginner"
+      },
+      {
+        "emoji": "⏳",
+        "expression": "I’ll be right with you",
+        "title": "Keep a guest informed while they wait",
+        "meaning": "",
+        "example": "Good evening. I’ll be right with you.",
+        "level": "beginner"
+      },
+      {
+        "emoji": "🧳",
+        "expression": "leave your bags with us",
+        "title": "Offer to store luggage",
+        "meaning": "",
+        "example": "You can leave your bags with us until your room is ready.",
+        "level": "beginner"
+      },
+      {
+        "emoji": "🍷",
+        "expression": "fit someone in",
+        "title": "Find a spot on a winery tour",
+        "meaning": "",
+        "example": "We can fit you in on the four o’clock tour.",
+        "level": "intermediate"
+      },
+      {
+        "emoji": "📅",
+        "expression": "bring forward",
+        "title": "Move a booking to an earlier time",
+        "meaning": "",
+        "example": "Could we bring the tasting forward to 5 p.m.?",
+        "level": "intermediate"
+      },
+      {
+        "emoji": "🍽️",
+        "expression": "make up for",
+        "title": "Respond to a service delay",
+        "meaning": "",
+        "example": "We’d like to offer you a complimentary drink to make up for the delay.",
+        "level": "intermediate"
+      },
+      {
+        "emoji": "🗓️",
+        "expression": "at short notice",
+        "title": "Handle a last-minute event change",
+        "meaning": "",
+        "example": "At such short notice, we can change the layout but can’t add another room.",
+        "level": "advanced"
+      },
+      {
+        "emoji": "📞",
+        "expression": "escalate the issue",
+        "title": "Refer a recurring complaint to a manager",
+        "meaning": "",
+        "example": "I’ll escalate the issue to the duty manager and update you by six.",
+        "level": "advanced"
+      },
+      {
+        "emoji": "🤝",
+        "expression": "meet someone halfway",
+        "title": "Negotiate a workable compromise",
+        "meaning": "",
+        "example": "We could meet you halfway by extending the tasting and keeping the original price.",
+        "level": "advanced"
+      }
+    ]
+  },
+  "es": {
+    "eyebrow": "Loora · Reto semanal · Abadía Retuerta",
+    "title": "¿Todo reservado? Busquemos una solución",
+    "body": "<strong>¡Hola, equipo! 💼🍷</strong> Del 9 al 13 de diciembre, practicad cómo recibir a un huésped, reorganizar una reserva y ofrecer alternativas cuando cambia el plan.",
+    "remLabel": "Recordad",
+    "reminders": [
+      "Leed en voz alta el texto de «Dile a Loora».",
+      "Responded en frases completas y usad la expresión del reto.",
+      "Pedid una corrección y volved a responder incorporándola."
+    ],
+    "chHeading": "Los retos de esta semana",
+    "sayLabel": "Dile a Loora 🇬🇧",
+    "expressionLabel": "Expresión",
+    "closing": "Elegid dos expresiones y probadlas esta semana durante un turno. 🍷",
+    "footerNote": "S&R Spain · Reto semanal de Loora",
+    "challenges": [
+      {
+        "emoji": "👋",
+        "expression": "right this way",
+        "title": "Acompáñeme a su mesa",
+        "meaning": " · Por aquí, por favor",
+        "example": "Right this way, please. Your table is ready.",
+        "level": "beginner"
+      },
+      {
+        "emoji": "⏳",
+        "expression": "I’ll be right with you",
+        "title": "Atender a un huésped que está esperando",
+        "meaning": " · Enseguida le atiendo",
+        "example": "Good evening. I’ll be right with you.",
+        "level": "beginner"
+      },
+      {
+        "emoji": "🧳",
+        "expression": "leave your bags with us",
+        "title": "Ofrecer guardar el equipaje",
+        "meaning": " · Puede dejar el equipaje con nosotros",
+        "example": "You can leave your bags with us until your room is ready.",
+        "level": "beginner"
+      },
+      {
+        "emoji": "🍷",
+        "expression": "fit someone in",
+        "title": "Encontrar un hueco en una visita a la bodega",
+        "meaning": " · Hacerle un hueco a alguien",
+        "example": "We can fit you in on the four o’clock tour.",
+        "level": "intermediate"
+      },
+      {
+        "emoji": "📅",
+        "expression": "bring forward",
+        "title": "Adelantar una reserva",
+        "meaning": " · Adelantar",
+        "example": "Could we bring the tasting forward to 5 p.m.?",
+        "level": "intermediate"
+      },
+      {
+        "emoji": "🍽️",
+        "expression": "make up for",
+        "title": "Compensar un retraso en el servicio",
+        "meaning": " · Compensar",
+        "example": "We’d like to offer you a complimentary drink to make up for the delay.",
+        "level": "intermediate"
+      },
+      {
+        "emoji": "🗓️",
+        "expression": "at short notice",
+        "title": "Gestionar un cambio de última hora",
+        "meaning": " · Con poca antelación",
+        "example": "At such short notice, we can change the layout but can’t add another room.",
+        "level": "advanced"
+      },
+      {
+        "emoji": "📞",
+        "expression": "escalate the issue",
+        "title": "Trasladar una queja recurrente al responsable",
+        "meaning": " · Elevar la incidencia",
+        "example": "I’ll escalate the issue to the duty manager and update you by six.",
+        "level": "advanced"
+      },
+      {
+        "emoji": "🤝",
+        "expression": "meet someone halfway",
+        "title": "Negociar un acuerdo viable",
+        "meaning": " · Ceder un poco para llegar a un acuerdo",
+        "example": "We could meet you halfway by extending the tasting and keeping the original price.",
+        "level": "advanced"
+      }
+    ]
+  }
+};
+
+const LEVEL_LABELS = {
+  en: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' },
+  es: { beginner: 'Principiante', intermediate: 'Intermedio', advanced: 'Avanzado' }
+};
+
+function render(lang) {
+  const d = DATA[lang];
+  document.documentElement.lang = lang;
+  document.getElementById('eyebrow').textContent = d.eyebrow;
+  document.getElementById('hero-title').textContent = d.title;
+  document.getElementById('hero-body').innerHTML = d.body;
+  document.getElementById('rem-label').textContent = d.remLabel;
+  document.getElementById('ch-heading').textContent = d.chHeading;
+  document.getElementById('closing').textContent = d.closing;
+  document.getElementById('footer-note').textContent = d.footerNote;
+
+  document.getElementById('rem-list').innerHTML = d.reminders.map(r =>
+    `<div class="tip"><span class="dot">◆</span><span>${r}</span></div>`
+  ).join('');
+
+  document.getElementById('ch-list').innerHTML = d.challenges.map((c, i) => `
+    <div class="card">
+      <div class="card-top">
+        <span class="card-num">${String(i+1).padStart(2,'0')}</span>
+        <span class="card-emoji">${c.emoji}</span>
+        <div class="card-right">
+          <span class="level-${c.level}">${LEVEL_LABELS[lang][c.level]}</span>
+          <span class="card-title">${c.title}</span>
+        </div>
+      </div>
+      <div class="card-expression">${d.expressionLabel}: <em lang="en">${c.expression}</em>${c.meaning}</div>
+      <div class="card-expression" lang="en">${c.example}</div>
+      <div class="script-box">
+        <div class="script-label">${d.sayLabel}</div>
+        <div class="script-text" lang="en">"${SCRIPTS[i]}"</div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('btn-en').className = lang === 'en' ? 'btn-active' : 'btn-idle';
+  document.getElementById('btn-es').className = lang === 'es' ? 'btn-active' : 'btn-idle';
+}
+
+function setLang(lang) { render(lang); }
+render('en');
+</script>
+</body>
+</html>
