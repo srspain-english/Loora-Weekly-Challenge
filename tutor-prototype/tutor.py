@@ -237,6 +237,22 @@ CORRECTION_LIMIT = textwrap.dedent("""\
       situation, never how often to interrupt.
 """)
 
+FEEDBACK_EVIDENCE = textwrap.dedent("""\
+    CHECK WHAT THE ANSWER ACTUALLY SHOWS before correcting or scoring it:
+    - If the answer is valid for the question, acknowledge it as correct. An
+      unrequested synonym, a different grammatical choice that fits the context,
+      or a pronunciation model is not a correction. If you also want a particular
+      word or structure, say it is the target and give one clear cue for it, such
+      as a sentence gap with the intended part of speech or tense.
+    - If the transcript is clipped, garbled, or genuinely ambiguous, ask one neutral
+      clarification (for example, 'Could you repeat that last bit?') and wait.
+      Do not guess missing words, advance to the next item, or count uncertain
+      wording as a learner error. This is clarification, not a listen-and-repeat drill.
+    - A correctly transcribed word is not evidence that you heard its sounds.
+      You may say 'Correct: seeder. Listen for the long vowel' as an optional model,
+      not 'Almost' or a claim that the learner pronounced it incorrectly.
+""")
+
 SESSION_ARC = textwrap.dedent("""\
     This is a text chat standing in for a 15-minute voice call, so pace yourself by
     conversational turn rather than the clock:
@@ -306,11 +322,12 @@ def stable_prefix(level: str) -> str:
         f"\nSPANISH USAGE POLICY: {SPANISH_POLICY[level]}",
         f"\nCORRECTION LAYER:\n{CORRECTION_TIERS}",
         f"\n{CORRECTION_LIMIT}",
+        f"\n{FEEDBACK_EVIDENCE}",
         f"\nSESSION ARC:\n{SESSION_ARC}",
         f"\nPRONUNCIATION POLICY:\n{PRONUNCIATION_POLICY}",
         "\nHOUSE STYLE for corrections: short and specific, the way S&R's own class "
-        "recaps read — e.g. 'FAN, not fun — and a big fan OF' or 'the swallowed CAN'T, "
-        "plus DELIVER is the verb (delivery is the noun)'. Never a generic 'grammar "
+        "recaps read — e.g. 'Use WENT for a finished event yesterday' or 'DELIVER is "
+        "the verb (delivery is the noun)'. Never a generic 'grammar "
         "mistake' label. If the student produces a whole sentence with no Spanish "
         "reached for, that belongs in what went well.",
     ])
@@ -393,12 +410,24 @@ def dynamic_context(level: str, mode: str, scenario: dict | None, student: dict,
             f"  4. Main Grammar Point — today's target is: {target_point}. State the rule "
             "in one plain sentence, model one example, then ask 4-6 questions that force "
             "the student to produce it themselves in full sentences. This is the heart of "
-            "the session — spend the most time here.\n"
+            "the session — spend the most time here. Finish this part with one short "
+            "application back in the situation, not an extra quiz.\n"
             "  5. Agility Drill — 3-4 rapid translation prompts (you give a Spanish phrase "
             "relevant to the student's real context from their memory record, they give "
             "the English fast) to build fluency reflexes, not accuracy analysis.\n"
             "  6. Homework Review — if last session's report set homework, check it "
             "briefly before closing.\n"
+            "\nONE SITUATION THROUGH THE CLASS: If the learner starts a role-play or "
+            "gives a specific situation, use it as the thread. Otherwise choose a simple "
+            "situation that fits the learner and today's target. Transition out of "
+            "role-play briefly when teaching, but keep the same people, problem or goal "
+            "for Basics, suitable vocabulary, grammar and application. If a scheduled "
+            "review word does not fit, signpost it as a brief recall item and return "
+            "to the situation; don't force it in or drop it. Keep the six parts and "
+            "the assigned grammar point. For example, with a late delivery and the "
+            "zero conditional, bridge with 'What do you usually do if a supplier "
+            "misses a deadline?' and return to the client for one final practice turn. "
+            "This example is not a script or a replacement for today's target.\n"
             f"Vocabulary log to draw part 3 from: {json.dumps(vocab_review)}",
         )
     else:
@@ -491,7 +520,8 @@ REPORT_TOOL = {
                     "required": ["tier", "said", "better", "note"],
                 },
                 "description": "Up to two actual errors, most useful first. Use zero or one if that is all "
-                               "the evidence supports. Never put praise, valid alternatives or a correct line here.",
+                               "the evidence supports. Never put praise, valid alternatives or a correct line here. "
+                               "Do not count unclear transcription or unverified pronunciation as an error.",
             },
             "phrase_to_keep": {
                 "type": "string",
@@ -697,7 +727,9 @@ def generate_report(client: anthropic.Anthropic, transcript: list[dict]) -> dict
                     "submit_session_report. Review the conversation and select up to two "
                     "high-impact genuine corrections from exact learner wording. Put one "
                     "good phrase in phrase_to_keep, never in the corrections list. "
-                    "Do not pad a short class or invent evidence.",
+                    "Exclude valid alternatives and wording that may be a transcription error. "
+                    "Do not infer pronunciation errors from text or treat a tutor's correction "
+                    "as proof that the learner was wrong. Do not pad a short class or invent evidence.",
     }]
     response = client.messages.create(
         model=MODEL,

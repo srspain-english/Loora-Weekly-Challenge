@@ -19,6 +19,28 @@ class CoachingPromptTest(unittest.TestCase):
         self.assertIn("one focused follow-up question", tutor.FREE_TALK_DEPTH)
         self.assertNotIn("one or two follow-up questions", tutor.FREE_TALK_DEPTH)
 
+    def test_feedback_distinguishes_valid_answers_and_unclear_transcripts(self):
+        for level in tutor.LEVEL_RULES:
+            with self.subTest(level=level):
+                prompt = " ".join(tutor.stable_prefix(level).split())
+                self.assertIn("acknowledge it as correct", prompt)
+                self.assertIn("sentence gap with the intended part of speech", prompt)
+                self.assertIn("ask one neutral clarification", prompt)
+                self.assertIn("not evidence that you heard its sounds", prompt)
+
+    def test_continuity_preserves_structure_and_assigned_grammar(self):
+        student = {"vocab_acquired_log": ["seeder", "backfire"]}
+        with mock.patch.object(tutor, "next_grammar_point", return_value="third conditional"):
+            prompt = tutor.dynamic_context("B1", "structured", None, student)
+        self.assertIn("today's target is: third conditional", prompt)
+        self.assertIn("ONE SITUATION THROUGH THE CLASS", prompt)
+        self.assertIn("signpost it as a brief recall item and return", prompt)
+        self.assertIn("one short application back in the situation", prompt)
+        self.assertIn('["seeder", "backfire"]', prompt)
+        self.assertEqual(list(range(1, 7)), [int(line.strip()[0]) for line in prompt.splitlines()
+                         if line.startswith(tuple(f"  {i}. " for i in range(1, 7)))])
+        self.assertNotIn("ONE SITUATION THROUGH THE CLASS", tutor.dynamic_context("B1", "free", None, student))
+
 
 class RecapFlowTest(ServerTestCase, unittest.TestCase):
     def setUp(self):
@@ -48,6 +70,30 @@ class RecapFlowTest(ServerTestCase, unittest.TestCase):
         status, saved = self.post("/api/notes", {})
         self.assertEqual(status, 200)
         self.assertEqual(saved["notes"][0]["report"]["phrase_to_keep"], result["phrase_to_keep"])
+
+    def test_live_routes_send_continuity_and_evidence_rules_to_the_model(self):
+        with mock.patch.object(tutor, "next_grammar_point", return_value="zero conditional"), \
+             mock.patch.object(web.client.messages, "create", side_effect=[
+                 fake_reply("What do you do if a supplier is late?"),
+                 fake_reply("Could you repeat that last bit?"),
+                 fake_report_response(),
+             ]) as create:
+            status, lesson = self.post("/api/start", {"mode": "structured"})
+            self.assertEqual(status, 200)
+            status, _ = self.post("/api/message", {"text": "If the supplier, we uh"})
+            self.assertEqual(status, 200)
+            status, _ = self.post("/api/end", {"call_id": lesson["call_id"]})
+            self.assertEqual(status, 200)
+
+        for turn in create.call_args_list[:2]:
+            shared, structured = (b["text"] for b in turn.kwargs["system"])
+            self.assertIn("Do not guess missing words", shared)
+            self.assertIn("today's target is: zero conditional", structured)
+            self.assertIn("ONE SITUATION THROUGH THE CLASS", structured)
+        recap = create.call_args_list[2].kwargs
+        self.assertIn("Exclude valid alternatives", recap["messages"][-1]["content"])
+        correction_rule = recap["tools"][0]["input_schema"]["properties"]["corrections"]
+        self.assertIn("unclear transcription or unverified pronunciation", correction_rule["description"])
 
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")

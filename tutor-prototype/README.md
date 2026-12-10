@@ -446,3 +446,15 @@ Validate with `python3 -m unittest discover -s tests`. Before deploying,
 compare the live Render source branch and commit, then repeat the same
 short lesson in Safari on iPhone and Chrome. Pause mid-answer, confirm Juno
 waits until the speaker finishes, and check the new recap after End.
+
+### Structured Class continuity and feedback
+
+Keep the six-part lesson and the assigned grammar target. Use one learner-relevant
+situation from role-play through grammar and a final application. Review unrelated
+assigned vocabulary briefly, then return to the situation.
+
+Accept a valid answer before cueing a specific syllabus word. On a clipped or
+ambiguous transcript, ask for clarification instead of correcting or moving on.
+Pronunciation models are practice, not judgments based on a transcript. Do not
+list valid alternatives or unconfirmed speech-to-text errors as recap corrections.
+These are tutoring and report instructions; audio capture is unchanged.
