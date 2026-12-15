@@ -171,6 +171,8 @@
     <div class="hero-actions">
       <a href="mailto:s.r.valladolid@zmail.com" class="btn-amber" id="hero-btn1">Hablemos</a>
       <a href="#servicios" class="btn-ghost" id="hero-btn2">Lo que hago</a>
+      <a href="./test-preferencias-ingles.html" class="btn-ghost" id="hero-quiz">Test: cómo prefieres practicar inglés</a>
+      <a href="./prueba-nivel-ingles.html" class="btn-ghost" id="hero-level">Prueba escrita de inglés</a>
     </div>
     <div class="hero-quote">
       <p id="hero-quote-text">"Sabes más inglés del que crees. Ahora necesitas aprender a usarlo."</p>
@@ -373,6 +375,10 @@ function setLang(lang) {
   document.getElementById('hero-sub').textContent = d.heroSub;
   document.getElementById('hero-btn1').textContent = d.heroBtn1;
   document.getElementById('hero-btn2').textContent = d.heroBtn2;
+  document.getElementById('hero-quiz').textContent = lang === 'en' ? 'Quiz: How do you like to practise English?' : 'Test: cómo prefieres practicar inglés';
+  document.getElementById('hero-quiz').href = './test-preferencias-ingles.html' + (lang === 'en' ? '?lang=en' : '');
+  document.getElementById('hero-level').textContent = lang === 'en' ? 'Written English level check' : 'Prueba escrita de inglés';
+  document.getElementById('hero-level').href = './prueba-nivel-ingles.html' + (lang === 'en' ? '?lang=en' : '');
   document.getElementById('hero-quote-text').textContent = d.heroQuote;
   document.getElementById('hero-quote-cite').textContent = d.heroQuoteCite;
   document.getElementById('photo-role').textContent = d.photoRole;
