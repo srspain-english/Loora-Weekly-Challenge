@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S&R Spain — Coaching de Inglés Profesional</title>
+<meta name="description" content="Coaching de inglés para ejecutivos y formación para empresas en Valladolid y online: hostelería de lujo, maquinaria agrícola, consultoría y banca.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "S&R Spain",
+  "url": "https://srspain.es/",
+  "description": "Coaching de inglés para ejecutivos y formación para empresas en Valladolid y online.",
+  "email": "s.r.valladolid@zmail.com",
+  "founder": { "@type": "Person", "name": "Carlos Salazar" },
+  "areaServed": ["Valladolid", "Online"],
+  "sameAs": [
+    "https://www.linkedin.com/in/carlos-salazar-lizarazo-9a466425/",
+    "https://www.instagram.com/srspainlearning"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -111,6 +128,18 @@
   .loora-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
   .loora-tag { background: rgba(253,250,245,.07); border: 1px solid rgba(253,250,245,.15); color: rgba(253,250,245,.75); font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 999px; }
 
+  .cta-note { font-size: 13px; color: var(--stone); margin-top: 12px; }
+  .hero .cta-note { margin: -36px 0 40px; }
+  .hero .cta-note a { color: var(--ink); font-weight: 600; }
+  .loora .loora-result { color: rgba(253,250,245,.85); }
+  .loora-example { border-left: 3px solid var(--amber); padding-left: 18px; margin-bottom: 36px; max-width: 56ch; scroll-margin-top: 90px; }
+  .loora .loora-example p { font-size: 15px; margin-bottom: 0; }
+  .loora .loora-example .loora-label { font-size: 12px; margin-bottom: 8px; color: var(--amber-light); }
+  .loora .cta-note { font-size: 13px; color: rgba(253,250,245,.6); margin-bottom: 0; }
+  .steps { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 40px; font-weight: 600; font-size: 15px; }
+  .steps li + li::before { content: '→'; color: var(--amber); margin-right: 28px; }
+  @media (max-width: 768px) { .steps { flex-direction: column; } .steps li + li::before { content: '↓'; margin-right: 10px; } }
+
   /* CTA */
   .cta { padding: 96px 5vw; background: var(--warm); text-align: center; }
   .cta-inner { max-width: 580px; margin: 0 auto; }
@@ -172,6 +201,7 @@
       <a href="mailto:s.r.valladolid@zmail.com" class="btn-amber" id="hero-btn1">Hablemos</a>
       <a href="#servicios" class="btn-ghost" id="hero-btn2">Lo que hago</a>
     </div>
+    <p class="cta-note"><span id="hero-note">Respuesta en 24h · Sin compromiso. Cuéntame tu situación en 2 líneas.</span><br><a href="#ejemplo-reto" id="hero-example">Ver un ejemplo de reto semanal ↓</a></p>
     <div class="hero-quote">
       <p id="hero-quote-text">"Sabes más inglés del que crees. Ahora necesitas aprender a usarlo."</p>
       <cite id="hero-quote-cite">Carlos Salazar · S&R Spain</cite>
@@ -260,6 +290,12 @@
         <p id="s3-text">Para profesionales que viajan, trabajan con clientes internacionales o simplemente quieren perder el miedo a hablar con soltura en inglés.</p>
       </div>
     </div>
+    <div class="about-label" id="how-label" style="margin-top:56px">Cómo trabajamos</div>
+    <ol class="steps" style="margin-top:0">
+      <li id="step1">1. Diagnóstico inicial</li>
+      <li id="step2">2. Plan a medida (situaciones reales)</li>
+      <li id="step3">3. Seguimiento y retos semanales</li>
+    </ol>
   </div>
 </section>
 
@@ -270,6 +306,11 @@
     <div class="loora-label" id="loora-label">Práctica oral con IA</div>
     <h2 id="loora-title">Retos semanales<br>con <em>Loora</em></h2>
     <p id="loora-text">Mis estudiantes reciben retos de conversación semanales diseñados alrededor de su mundo real. Le dicen el prompt a Loora en voz alta y practican inglés en situaciones que realmente importan — reuniones, clientes difíciles, negociaciones, presentaciones.</p>
+    <p class="loora-result" id="loora-result">El resultado: continuidad entre clases y práctica oral bajo presión, sin vergüenza. Llegas a la reunión real habiendo dicho ya las frases en voz alta.</p>
+    <div class="loora-example" id="ejemplo-reto">
+      <div class="loora-label" id="example-label">Ejemplo de reto semanal · se dice en inglés</div>
+      <p lang="en">“I want to practice the phrase SIGN OFF ON. Act as a finance director. I will ask you to approve a budget for next year. I will use that phrase. If I say &quot;approve&quot;, give me the more natural version. Push back with one hard question.”</p>
+    </div>
     <div class="loora-tags">
       <span class="loora-tag" id="tag1">Expresiones de negocios</span>
       <span class="loora-tag" id="tag2">Hostelería de lujo</span>
@@ -278,6 +319,7 @@
       <span class="loora-tag" id="tag5">Situaciones reales</span>
     </div>
     <a href="mailto:s.r.valladolid@zmail.com" class="btn-amber" id="loora-btn">Pregunta por Loora</a>
+    <p class="cta-note" id="loora-note">Te respondo en 24h y te explico cómo encaja en tu caso o en tu equipo.</p>
   </div>
 </section>
 
@@ -290,6 +332,7 @@
       <a href="mailto:s.r.valladolid@zmail.com" class="btn-ink" id="cta-btn1">Escríbeme</a>
       <a href="https://www.linkedin.com/in/carlos-salazar-lizarazo-9a466425/" target="_blank" class="btn-ghost">LinkedIn</a>
     </div>
+    <p class="cta-note" id="cta-note">Respuesta en 24h · Sin compromiso. Cuéntame tu situación en 2 líneas.</p>
   </div>
 </section>
 
@@ -332,6 +375,11 @@ const COPY = {
     ctaTitle: '¿Listo para hablar con más confianza?',
     ctaText: 'Cuéntame qué necesitas. Si creo que puedo ayudarte, te lo digo. Si no, también.',
     ctaBtn1: 'Escríbeme',
+    heroNote: 'Respuesta en 24h · Sin compromiso. Cuéntame tu situación en 2 líneas.', heroExample: 'Ver un ejemplo de reto semanal ↓', ctaNote: 'Respuesta en 24h · Sin compromiso. Cuéntame tu situación en 2 líneas.',
+    howLabel: 'Cómo trabajamos', step1: '1. Diagnóstico inicial', step2: '2. Plan a medida (situaciones reales)', step3: '3. Seguimiento y retos semanales',
+    looraResult: 'El resultado: continuidad entre clases y práctica oral bajo presión, sin vergüenza. Llegas a la reunión real habiendo dicho ya las frases en voz alta.',
+    exampleLabel: 'Ejemplo de reto semanal · se dice en inglés',
+    looraNote: 'Te respondo en 24h y te explico cómo encaja en tu caso o en tu equipo.',
     navServices: 'Servicios', navLoora: 'Loora', navContact: 'Contacto',
   },
   en: {
@@ -362,6 +410,11 @@ const COPY = {
     ctaTitle: 'Ready to speak with more confidence?',
     ctaText: "Tell me what you need. If I think I can help, I'll tell you. If not, I'll tell you that too.",
     ctaBtn1: 'Get in touch',
+    heroNote: 'Reply within 24h · No commitment. Tell me your situation in 2 lines.', heroExample: 'See a sample weekly challenge ↓', ctaNote: 'Reply within 24h · No commitment. Tell me your situation in 2 lines.',
+    howLabel: 'How we work', step1: '1. Initial assessment', step2: '2. Tailored plan (real situations)', step3: '3. Follow-up and weekly challenges',
+    looraResult: 'The result: continuity between classes and speaking practice under pressure, without embarrassment. You walk into the real meeting having already said the phrases out loud.',
+    exampleLabel: 'Sample weekly challenge',
+    looraNote: "I'll reply within 24h and explain how it fits you or your team.",
     navServices: 'Services', navLoora: 'Loora', navContact: 'Contact',
   }
 };
@@ -412,6 +465,17 @@ function setLang(lang) {
   document.getElementById('nav-services').textContent = d.navServices;
   document.getElementById('nav-loora').textContent = d.navLoora;
   document.getElementById('nav-contact').textContent = d.navContact;
+  document.getElementById('hero-note').textContent = d.heroNote;
+  document.getElementById('hero-example').textContent = d.heroExample;
+  document.getElementById('cta-note').textContent = d.ctaNote;
+  document.getElementById('how-label').textContent = d.howLabel;
+  document.getElementById('step1').textContent = d.step1;
+  document.getElementById('step2').textContent = d.step2;
+  document.getElementById('step3').textContent = d.step3;
+  document.getElementById('loora-result').textContent = d.looraResult;
+  document.getElementById('example-label').textContent = d.exampleLabel;
+  document.getElementById('loora-note').textContent = d.looraNote;
+  document.documentElement.lang = lang;
   document.getElementById('btn-es').className = lang === 'es' ? 'lang-active' : 'lang-idle';
   document.getElementById('btn-en').className = lang === 'en' ? 'lang-active' : 'lang-idle';
 }
